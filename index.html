@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRAFT — book a verified tradie in minutes</title>
+  <meta name="description" content="CRAFT is a working prototype of an Uber-style app for booking tradespeople in Cork. Built in Cork with Grok.">
+  <link rel="canonical" href="https://craft-demo.vercel.app/">
+  <meta name="theme-color" content="#F6F3EC">
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IE">
+  <meta property="og:site_name" content="CRAFT">
+  <meta property="og:title" content="CRAFT — book a verified tradie in minutes">
+  <meta property="og:description" content="Working prototype, built in Cork with Grok.">
+  <meta property="og:url" content="https://craft-demo.vercel.app/">
+  <meta property="og:image" content="https://craft-demo.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CRAFT app screens: AI estimate, nearby tradies and live tracking on a Cork map, with demo data.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CRAFT — book a verified tradie in minutes">
+  <meta name="twitter:description" content="Working prototype, built in Cork with Grok.">
+  <meta name="twitter:image" content="https://craft-demo.vercel.app/og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,400&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #F6F3EC;
+      --ink: #101613;
+      --muted: #4A544F;
+      --accent: #0F3D2E;
+      --accent-ink: #FFFFFF;
+      --surface: #FFFFFF;
+      --line: #E2DED3;
+      --bezel: #101613;
+      --shadow: 0 24px 48px rgba(16, 22, 19, 0.12);
+      --radius-phone: 28px;
+      --radius-screen: 22px;
+      --content: 1120px;
+      --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { color-scheme: light; }
+    html:focus-within { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--canvas);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    a:hover { color: var(--ink); }
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -48px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 12px;
+      z-index: 10;
+    }
+    .skip:focus { top: 12px; }
+
+    .wrap {
+      width: min(var(--content), 100% - 40px);
+      margin-inline: auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: inherit;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+    }
+    .gh {
+      font-size: 15px;
+      font-weight: 500;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .hero {
+      padding: 48px 0 16px;
+      max-width: 36em;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(40px, 7vw, 72px);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .pitch {
+      margin: 0 0 16px;
+      font-size: clamp(19px, 2.4vw, 22px);
+      line-height: 1.4;
+      color: var(--ink);
+      font-weight: 400;
+    }
+    .status {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      margin-top: 24px;
+      padding: 0 24px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .cta:hover { background: #0F3D2E; }
+    .cta:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .cta-note { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+
+    .screens {
+      padding: 48px 0 24px;
+    }
+    .screens h2 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    .note {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .row {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 20px;
+      padding-bottom: 16px;
+      margin-inline: calc(50% - 50vw);
+      padding-inline: max(20px, calc((100vw - var(--content)) / 2));
+      -webkit-overflow-scrolling: touch;
+    }
+    .row::-webkit-scrollbar { height: 8px; }
+    .row::-webkit-scrollbar-thumb {
+      background: var(--line);
+      border-radius: 99px;
+    }
+    figure {
+      margin: 0;
+      flex: 0 0 220px;
+      width: 220px;
+      min-width: 220px;
+      max-width: 220px;
+      scroll-snap-align: start;
+    }
+    .phone {
+      background: var(--bezel);
+      border-radius: var(--radius-phone);
+      padding: 8px;
+      box-shadow: var(--shadow);
+    }
+    .phone img, .phone picture {
+      width: 100%;
+      border-radius: var(--radius-screen);
+    }
+    figcaption {
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--muted);
+      overflow-wrap: break-word;
+    }
+    figcaption strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 48px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    footer p { margin: 0; }
+
+    @media (min-width: 960px) {
+      .row {
+        overflow: visible;
+        margin-inline: 0;
+        padding-inline: 0;
+        justify-content: space-between;
+      }
+      figure { flex: 1 1 0; min-width: 0; max-width: 200px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html:focus-within { scroll-behavior: auto; }
+      .row { scroll-snap-type: none; }
+    }
+  
+    .hero h1 { font-family: "Space Grotesk", var(--font); font-weight: 700; }
+    .hero h1 .dot { display: inline-block; width: 0.2em; height: 0.2em; border-radius: 50%; background: #C6F24E; margin-left: 0.06em; box-shadow: 0 0 0 2px var(--accent); vertical-align: baseline; }
+    .pitch em { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 400; }
+    .cta { background: var(--accent); color: #C6F24E; }
+    .cta:hover { background: var(--ink); color: #C6F24E; }
+    .cta:focus-visible { outline-color: var(--ink); }
+</style>
+</head>
+<body>
+  <a class="skip" href="#screens">Skip to screenshots</a>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/">
+        <img src="/icons/icon-192.png" width="36" height="36" alt="">
+        CRAFT
+      </a>
+      <a class="gh" href="https://github.com/laganinii">github.com/laganinii</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>CRAFT<span class="dot" aria-hidden="true"></span></h1>
+        <p class="pitch">Book a verified tradie in minutes, track the van, and pay <em>only when you’re happy</em>.</p>
+        <p class="status">Working prototype, built in Cork with Grok.</p>
+        <a class="cta" href="https://craft-cork.vercel.app/" rel="noopener">Try the live demo</a>
+        <p class="cta-note">Opens in your browser. Demo code 1234. Demo data only, no real payments.</p>
+      </section>
+
+      <section class="screens" id="screens">
+        <h2>App screens</h2>
+        <p class="note">Real screens from the working prototype, filled with demo data.</p>
+        <div class="row">
+          <figure>
+            <div class="phone">
+              <picture>
+                <source type="image/webp" srcset="/screens/onboarding.webp">
+                <img src="/screens/onboarding.jpg" width="880" height="1904" alt="CRAFT onboarding screen: Describe the job." loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <figcaption>
+              <strong>Start</strong>
+              Three steps, then you’re in
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <picture>
+                <source type="image/webp" srcset="/screens/estimate.webp">
+                <img src="/screens/estimate.jpg" width="880" height="1904" alt="CRAFT new job screen with an AI estimate of €110 for a leaking kitchen tap, demo data." loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <figcaption>
+              <strong>New job</strong>
+              Describe it, get a fixed price
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <picture>
+                <source type="image/webp" srcset="/screens/match.webp">
+                <img src="/screens/match.jpg" width="880" height="1904" alt="CRAFT matching screen listing three demo tradies with rating, ETA and price." loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <figcaption>
+              <strong>Nearby tradies</strong>
+              Vetted, insured, rated
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <picture>
+                <source type="image/webp" srcset="/screens/tracking.webp">
+                <img src="/screens/tracking.jpg" width="880" height="1904" alt="CRAFT live tracking screen: demo van on a Cork map route with ETA and next turn." loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <figcaption>
+              <strong>Live tracking</strong>
+              The van on a real Cork route
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <picture>
+                <source type="image/webp" srcset="/screens/escrow.webp">
+                <img src="/screens/escrow.jpg" width="880" height="1904" alt="CRAFT escrow payment screen holding €110 with a demo card, no real charge." loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <figcaption>
+              <strong>Escrow</strong>
+              Money held until the job’s done
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Working prototype, built in Cork with Grok.</p>
+      <p><a href="https://github.com/laganinii">More work on GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>
